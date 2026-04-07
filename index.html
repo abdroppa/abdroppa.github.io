@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A B DROPPA LTDA | Comércio Eletrônico & Afiliados</title>
+<meta name="description" content="A B DROPPA LTDA — empresa brasileira especializada em comércio eletrônico, marketing de afiliados e comercialização de produtos nutracêuticos. Barueri, São Paulo, Brasil.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1f3c;
+    --navy-mid: #1a3560;
+    --blue: #1e4fa0;
+    --blue-light: #2f6fd4;
+    --accent: #c8a951;
+    --accent-light: #e2c97b;
+    --gray-100: #f4f5f7;
+    --gray-200: #e8eaee;
+    --gray-500: #8a909d;
+    --gray-700: #444c5e;
+    --white: #ffffff;
+    --text: #1a2033;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13, 31, 60, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(200, 169, 81, 0.2);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 50%, #122850 100%);
+    display: flex;
+    align-items: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(46, 111, 212, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200, 169, 81, 0.12);
+    border: 1px solid rgba(200, 169, 81, 0.35);
+    color: var(--accent-light);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent-light);
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.7);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--navy);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .hero-cta:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .stat-icon {
+    width: 44px; height: 44px;
+    background: rgba(200, 169, 81, 0.12);
+    border: 1px solid rgba(200, 169, 81, 0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .stat-icon svg { width: 20px; height: 20px; }
+
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 2px; }
+  .stat-value { font-size: 15px; color: var(--white); font-weight: 500; }
+
+  /* SECTION BASE */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .section-sub {
+    color: var(--gray-700);
+    font-size: 16px;
+    max-width: 560px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ABOUT */
+  .about { background: var(--gray-100); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .about-text p {
+    color: var(--gray-700);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+    font-weight: 300;
+  }
+
+  .about-data {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .data-row {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .data-key {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    font-weight: 500;
+    min-width: 90px;
+    padding-top: 2px;
+  }
+
+  .data-val {
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 2rem 1.5rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .service-card:hover {
+    border-color: var(--blue-light);
+    box-shadow: 0 4px 24px rgba(30, 79, 160, 0.08);
+  }
+
+  .service-num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 32px;
+    color: var(--gray-200);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .service-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: var(--gray-700);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* CONTACT */
+  .contact { background: var(--navy); }
+
+  .contact .section-title { color: var(--white); }
+  .contact .section-label { color: var(--accent-light); }
+  .contact .section-sub { color: rgba(255,255,255,0.6); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: rgba(200, 169, 81, 0.1);
+    border: 1px solid rgba(200, 169, 81, 0.2);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg { width: 18px; height: 18px; }
+
+  .contact-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+  .contact-val { font-size: 14px; color: rgba(255,255,255,0.85); font-weight: 400; }
+
+  .contact-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 2rem;
+  }
+
+  .contact-card-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    color: var(--white);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .contact-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-light);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(200, 169, 81, 0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+
+  .contact-email-link:hover { border-color: var(--accent-light); }
+
+  /* FOOTER */
+  footer {
+    background: #070f1e;
+    padding: 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(200, 169, 81, 0.12);
+  }
+
+  footer p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.04em;
+  }
+
+  footer strong { color: rgba(255,255,255,0.5); font-weight: 500; }
+
+  /* DIVIDER */
+  .gold-line {
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    margin: 1.5rem 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-inner, .about-grid, .services-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-visual { display: none; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>A B</span> DROPPA LTDA</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" fill="#c8a951"/></svg>
+        Empresa Brasileira · Est. 2023
+      </div>
+      <h1>Comércio Eletrônico &amp; <em>Marketing de Afiliados</em></h1>
+      <p>Especialistas em comercialização de produtos nutracêuticos e suplementos no mercado americano, com operações estruturadas para alcance global e crescimento sustentável.</p>
+      <a href="#contato" class="hero-cta">
+        Entre em contato
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 2C5.58 2 2 5.58 2 10s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14.4A6.4 6.4 0 1110 3.6a6.4 6.4 0 010 12.8z" fill="#c8a951"/><path d="M10.8 6H9.2v4.96l3.12 1.84.8-1.36-2.32-1.36V6z" fill="#c8a951"/></svg>
+        </div>
+        <div>
+          <div class="stat-label">Fundação</div>
+          <div class="stat-value">2023 · Barueri, São Paulo</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 14l6-6 4 4 6-7" stroke="#c8a951" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="stat-label">Mercado principal</div>
+          <div class="stat-value">Estados Unidos da América</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="14" height="10" rx="1.5" stroke="#c8a951" stroke-width="1.5"/><path d="M3 8h14" stroke="#c8a951" stroke-width="1.5"/></svg>
+        </div>
+        <div>
+          <div class="stat-label">CNPJ</div>
+          <div class="stat-value">52.732.730/0001-80</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 10a3 3 0 100-6 3 3 0 000 6zM4 17c0-3.31 2.69-6 6-6s6 2.69 6 6" stroke="#c8a951" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="stat-label">Contato</div>
+          <div class="stat-value">a.b.droppa@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="container">
+    <div class="section-label">Quem somos</div>
+    <h2 class="section-title">Uma empresa focada em resultados<br>no mercado digital internacional</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>A <strong>A B DROPPA LTDA</strong> é uma empresa brasileira de comércio eletrônico e marketing de afiliados, sediada em Barueri, São Paulo. Atuamos na comercialização e promoção de produtos nutracêuticos e suplementos voltados ao mercado norte-americano, operando como parceiro afiliado de marcas internacionais do setor de saúde e bem-estar.</p>
+        <p>Nossa operação é estruturada digitalmente, permitindo alcance internacional com eficiência e rastreabilidade em cada etapa do processo comercial. Combinamos estratégias de marketing digital com a credibilidade do mercado nutracêutico para gerar valor consistente aos nossos parceiros e clientes.</p>
+        <div class="gold-line"></div>
+        <p>Operamos em conformidade com a legislação brasileira, mantendo registros regulares perante os órgãos competentes e prezando pela transparência em todas as nossas relações comerciais.</p>
+      </div>
+      <div class="about-data">
+        <div class="data-row">
+          <div class="data-key">Razão social</div>
+          <div class="data-val">A B DROPPA LTDA</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">CNPJ</div>
+          <div class="data-val">52.732.730/0001-80</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Tipo</div>
+          <div class="data-val">Sociedade Limitada Unipessoal (SLU)</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Fundação</div>
+          <div class="data-val">2023</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Sede</div>
+          <div class="data-val">Barueri, São Paulo, Brasil</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Setor</div>
+          <div class="data-val">Comércio eletrônico · Marketing de afiliados · Nutracêuticos</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">E-mail</div>
+          <div class="data-val">a.b.droppa@gmail.com</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Mercado-alvo</div>
+          <div class="data-val">Estados Unidos da América</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicos">
+  <div class="container">
+    <div class="section-label">O que fazemos</div>
+    <h2 class="section-title">Nossas áreas de atuação</h2>
+    <p class="section-sub">Combinamos tecnologia, marketing digital e parcerias estratégicas para operar com eficiência no mercado internacional.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-title">Marketing de afiliados</div>
+        <div class="service-desc">Atuamos como parceiros afiliados de marcas internacionais, promovendo produtos nutracêuticos por meio de canais digitais com performance rastreável e resultados mensuráveis.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-title">Comercialização de nutracêuticos</div>
+        <div class="service-desc">Especialização na promoção e venda de suplementos alimentares, vitaminas e produtos de saúde voltados ao exigente mercado consumidor dos Estados Unidos.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-title">Operações de e-commerce</div>
+        <div class="service-desc">Estrutura digital completa para operações de comércio eletrônico internacional, com gestão de campanhas, análise de dados e otimização contínua de resultados.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contato">
+  <div class="container">
+    <div class="section-label">Contato</div>
+    <h2 class="section-title">Fale com a empresa</h2>
+    <p class="section-sub">Para parcerias comerciais, dúvidas ou informações institucionais, entre em contato pelo e-mail abaixo.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 18 18" fill="none"><path d="M3 4h12c.55 0 1 .45 1 1v8c0 .55-.45 1-1 1H3c-.55 0-1-.45-1-1V5c0-.55.45-1 1-1z" stroke="#c8a951" stroke-width="1.2"/><path d="M2 5l7 5 7-5" stroke="#c8a951" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">E-mail</div>
+            <div class="contact-val">a.b.droppa@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 18 18" fill="none"><path d="M9 2a5 5 0 100 10A5 5 0 009 2z" stroke="#c8a951" stroke-width="1.2"/><path d="M4.5 12.5C3 13.5 2 15 2 16h14c0-1-.9-2.5-2.5-3.5" stroke="#c8a951" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Razão social</div>
+            <div class="contact-val">A B DROPPA LTDA</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 18 18" fill="none"><path d="M9 2C6.24 2 4 4.24 4 7c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5z" stroke="#c8a951" stroke-width="1.2"/><circle cx="9" cy="7" r="1.5" stroke="#c8a951" stroke-width="1.2"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Localização</div>
+            <div class="contact-val">Barueri, São Paulo · Brasil</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="12" rx="1.5" stroke="#c8a951" stroke-width="1.2"/><path d="M2 7h14" stroke="#c8a951" stroke-width="1.2"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">CNPJ</div>
+            <div class="contact-val">52.732.730/0001-80</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-title">Parcerias &amp; negócios</div>
+        <p>Estamos abertos a parcerias com marcas do setor de saúde, bem-estar e nutracêuticos interessadas em expandir sua presença no mercado digital com apoio de um parceiro afiliado experiente.</p>
+        <p>Para consultas institucionais, comprovações comerciais ou outros contatos formais, utilize o endereço de e-mail abaixo:</p>
+        <a href="mailto:a.b.droppa@gmail.com" class="contact-email-link">
+          a.b.droppa@gmail.com
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>A B DROPPA LTDA</strong> · CNPJ 52.732.730/0001-80 · Barueri, São Paulo, Brasil · &copy; 2023&ndash;2025 · Todos os direitos reservados</p>
+</footer>
+
+</body>
+</html>
